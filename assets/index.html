@@ -1,0 +1,163 @@
+<!-- BLOK:atas -->
+<nav class="nav" aria-label="Navigasi bagian">
+  <a class="merek" href="#ringkasan">Populasi <em>Thailand</em></a>
+  <div class="nav-daftar">
+    <a href="#data">Data</a><a href="#kelayakan">Kelayakan</a><a href="#simulator">Simulator</a>
+    <a href="#galat">Galat Euler</a><a href="#uji">Uji model</a><a href="#proyeksi">Proyeksi</a>
+    <a href="#tabel">Tabel</a><a href="#metode">Metode</a><a href="#galeri">Lampiran</a>
+  </div>
+</nav>
+
+<header class="hero" id="ringkasan">
+  <div class="hero-isi">
+    <p class="kicker">Pemodelan dan Simulasi &middot; TA-09</p>
+    <h1>Pertumbuhan penduduk <em>Thailand</em>, 1960&ndash;2023</h1>
+    <p class="lede">Penduduk tumbuh cepat, lalu melambat saat mendekati daya tampungnya. Pola ini dimodelkan dengan persamaan logistik dan disimulasikan dengan metode Euler.</p>
+    <p class="nama">{NAMA} &middot; NIM {NIM}</p>
+    <a class="tombol utama" href="#simulator">Coba simulator</a>
+    <a class="tombol" href="#metode">Baca metodenya</a>
+  </div>
+</header>
+<dl class="statistik">
+  <div><dt>Penduduk 2023</dt><dd data-hitung="pop">-</dd></div>
+  <div><dt>Laju r (regresi)</dt><dd data-hitung="r">-</dd></div>
+  <div><dt>Daya tampung K</dt><dd data-hitung="K">-</dd></div>
+  <div><dt>Sudah terisi</dt><dd data-hitung="jenuh">-</dd></div>
+</dl>
+
+<section class="blok muncul" id="data">
+  <div class="kepala"><span>01</span><div><h2>Data historis</h2><p class="lede">Data tahunan World Bank dari Kaggle. Pilih tampilan, lalu geser rentang tahunnya.</p></div></div>
+  <div class="grid dua-satu">
+    <div class="panel">
+      <div class="cip-grup" data-grup="mode">
+        <button class="cip" data-nilai="populasi">Populasi</button>
+        <button class="cip" data-nilai="laju">Laju pertumbuhan</button>
+        <button class="cip" data-nilai="tambah">Pertambahan per tahun</button>
+      </div>
+      <div class="kanvas"><canvas id="c-data"></canvas></div>
+      <div class="rentang">
+        <label>Dari tahun <output id="o-mulai"></output><input type="range" id="i-mulai" min="1960" max="2022" value="1960"></label>
+        <label>Sampai tahun <output id="o-sampai"></output><input type="range" id="i-sampai" min="1961" max="2023" value="2023"></label>
+      </div>
+    </div>
+    <aside class="panel"><h3>Ringkasan rentang</h3><dl class="daftar" id="ringkas-data"></dl></aside>
+  </div>
+</section>
+
+<section class="blok muncul" id="kelayakan">
+  <div class="kepala"><span>02</span><div><h2>Apakah model logistik layak?</h2><p class="lede">Pada model logistik, laju relatif turun saat penduduk membesar. Tiap titik adalah satu tahun, garisnya hasil regresi.</p></div></div>
+  <div class="grid dua-satu">
+    <div class="panel"><div class="kanvas"><canvas id="c-fase"></canvas></div></div>
+    <aside class="panel"><h3>Hasil regresi</h3><dl class="daftar" id="ringkas-fase"></dl><p class="catatan">Garis: g = r &minus; (r/K) P. Titik potong dengan sumbu datar menjadi taksiran K.</p></aside>
+  </div>
+</section>
+
+<div class="kepala" id="simulator"><span>03</span><div><h2>Simulator metode Euler</h2><p class="lede">Geser parameter. Grafik, MSE, dan semua analisis di bawahnya ikut dihitung ulang.</p></div></div>
+
+<!-- BLOK:bawah -->
+<section class="blok muncul">
+  <div class="grid dua">
+    <div class="panel">
+      <h3>Putar simulasinya</h3>
+      <div class="kanvas"><canvas id="c-putar"></canvas></div>
+      <button class="tombol utama" id="b-putar">Putar animasi</button>
+      <button class="tombol" id="b-ulang">Ulangi</button>
+    </div>
+    <div class="panel">
+      <h3>Enam langkah pertama</h3>
+      <p class="rumus">P(n+1) = P(n) + h &middot; r &middot; P(n) &middot; (1 &minus; P(n)/K)</p>
+      <div class="gulir"><table class="tabel" id="t-langkah"></table></div>
+    </div>
+  </div>
+</section>
+
+<section class="blok muncul" id="galat">
+  <div class="kepala"><span>04</span><div><h2>Seberapa besar galat Euler?</h2><p class="lede">Euler dibandingkan dengan solusi analitik memakai r dan K yang sama. Selisihnya murni galat metode numerik.</p></div></div>
+  <div class="grid dua-satu">
+    <div class="panel">
+      <div class="cip-grup" data-grup="dt">
+        <button class="cip" data-nilai="5">h = 5</button><button class="cip" data-nilai="1">h = 1</button>
+        <button class="cip" data-nilai="0.5">h = 0,5</button><button class="cip" data-nilai="0.1">h = 0,1</button>
+      </div>
+      <div class="kanvas"><canvas id="c-galat"></canvas></div>
+    </div>
+    <aside class="panel"><h3>Galat menurut h</h3><div class="gulir"><table class="tabel" id="t-galat"></table></div><p class="catatan">Makin kecil h, makin dekat ke solusi analitik, tetapi langkah hitungnya makin banyak.</p></aside>
+  </div>
+</section>
+
+<section class="blok muncul" id="uji">
+  <div class="kepala"><span>05</span><div><h2>Menguji model</h2><p class="lede">Kecocokan, uji pada data yang tidak dipakai, dan pola sisa galat.</p></div></div>
+  <div class="panel">
+    <div class="tab" data-grup="tab">
+      <button data-nilai="cocok">Kecocokan</button><button data-nilai="uji">Uji 2014&ndash;2023</button><button data-nilai="residu">Residu</button>
+    </div>
+    <div class="grid dua-satu">
+      <div class="kanvas tinggi"><canvas id="c-uji"></canvas></div>
+      <div><dl class="daftar" id="ringkas-uji"></dl><p class="catatan" id="ket-uji"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="blok muncul" id="proyeksi">
+  <div class="kepala"><span>06</span><div><h2>Proyeksi ke depan</h2><p class="lede">Lanjutan simulasi dengan parameter di simulator. Ini hasil model, bukan proyeksi resmi.</p></div></div>
+  <div class="grid dua-satu">
+    <div class="panel">
+      <div class="kanvas"><canvas id="c-proyeksi"></canvas></div>
+      <div class="rentang satu"><label>Baca nilai pada tahun <output id="o-proy"></output><input type="range" id="i-proy" min="2024" max="2070" value="2040"></label></div>
+    </div>
+    <aside class="panel">
+      <dl class="daftar" id="ringkas-proy"></dl>
+      <div class="cincin">
+        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"/><circle id="cincin-isi" cx="60" cy="60" r="50" transform="rotate(-90 60 60)"/><text id="cincin-angka" x="60" y="68" text-anchor="middle"></text></svg>
+        <p class="catatan">Persentase penduduk terhadap K pada tahun terpilih.</p>
+      </div>
+    </aside>
+  </div>
+  <div class="panel"><h3>Kapan mencapai persentase tertentu dari K?</h3><div class="garis-waktu" id="garis-waktu"></div></div>
+</section>
+
+<section class="blok muncul" id="tabel">
+  <div class="kepala"><span>07</span><div><h2>Tabel iterasi</h2><p class="lede">Data asli dan hasil Euler tiap tahun. Klik judul kolom untuk mengurutkan.</p></div></div>
+  <div class="panel">
+    <div class="alat">
+      <input type="search" id="i-cari" placeholder="Cari tahun, misalnya 1999" aria-label="Cari tahun">
+      <span id="o-baris"></span>
+      <button class="tombol" id="b-unduh">Unduh CSV</button>
+    </div>
+    <div class="gulir tinggi"><table class="tabel" id="t-iterasi"></table></div>
+  </div>
+</section>
+
+<section class="blok muncul" id="metode">
+  <div class="kepala"><span>08</span><div><h2>Metode dan keterbatasan</h2></div></div>
+  <div class="grid tiga">
+    <article class="panel"><h3>Model logistik</h3><p class="rumus">dP/dt = rP(1 &minus; P/K)</p><p>Pertumbuhan cepat saat P kecil dan melambat saat P mendekati K.</p></article>
+    <article class="panel"><h3>Solusi analitik</h3><p class="rumus">P(t) = K / (1 + A e<sup>&minus;rt</sup>)</p><p>dengan A = (K &minus; P0)/P0. Dipakai sebagai acuan galat.</p></article>
+    <article class="panel"><h3>Metode Euler</h3><p class="rumus">P(n+1) = P(n) + h f(P(n))</p><p>Memakai kemiringan saat ini untuk melangkah sejauh h.</p></article>
+  </div>
+  <details open><summary>Cara parameter diperkirakan</summary><p>Laju relatif tiap tahun diregresi terhadap jumlah penduduk. Titik potongnya menjadi r, dan K = &minus;r / kemiringan. Parameter "paling pas" dicari dengan mencoba kombinasi r dan K sampai MSE terkecil.</p></details>
+  <details><summary>Asumsi</summary><p>r dan K dianggap tetap selama 63 tahun. Kelahiran, kematian, dan migrasi tidak dimodelkan terpisah.</p></details>
+  <details><summary>Keterbatasan</summary><p>Model logistik tidak bisa menggambarkan penurunan jumlah penduduk. Sisa galatnya juga berpola, bukan acak, sehingga proyeksi jangka panjang perlu dibaca hati-hati.</p></details>
+</section>
+
+<section class="blok muncul" id="galeri">
+  <div class="kepala"><span>09</span><div><h2>Lampiran: grafik dari notebook</h2><p class="lede">Dibuat otomatis saat Run All. Klik untuk memperbesar.</p></div></div>
+  <div class="galeri">
+    <button data-judul="Regresi laju terhadap penduduk"><img src="app/static/img/grafik_regresi.png" alt="Regresi laju terhadap penduduk"><span>Regresi laju terhadap penduduk</span></button>
+    <button data-judul="Data asli dan simulasi Euler"><img src="app/static/img/grafik_simulasi.png" alt="Data asli dan simulasi Euler"><span>Data asli dan simulasi Euler</span></button>
+    <button data-judul="Error absolut per tahun"><img src="app/static/img/grafik_error.png" alt="Error absolut per tahun"><span>Error absolut per tahun</span></button>
+  </div>
+  <dialog id="lightbox"><img alt=""><p></p><button class="tombol" id="b-tutup">Tutup</button></dialog>
+</section>
+
+<!-- BLOK:cerita -->
+<section class="cerita">
+  <figure><div class="foto pasar"></div><figcaption>Aktivitas pasar di Thailand. </figcaption></figure>
+  <figure><div class="foto keluarga"></div><figcaption>Kehidupan warga sehari-hari. </figcaption></figure>
+</section>
+
+<!-- BLOK:kaki -->
+<footer class="kaki">
+  <p><strong>Simulasi Pertumbuhan Penduduk Thailand</strong><br>{NAMA} &middot; NIM {NIM}<br>Teknik Informatika, Universitas Bale Bandung</p>
+  <p>Sumber data: World Bank melalui dataset Kaggle "world population from 1960 to 2023" oleh Frederick Salazar.</p>
+</footer>
