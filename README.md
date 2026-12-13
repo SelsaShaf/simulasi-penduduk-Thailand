@@ -3,7 +3,7 @@
 Tugas Akhir TA-09, mata kuliah Pemodelan dan Simulasi.
 Selsa Shafana Alfiyani, 301240041, Teknik Informatika, Universitas Bale Bandung.
 
-Proyek ini memodelkan pertumbuhan penduduk Thailand dengan **model logistik**, diselesaikan memakai **metode Euler** yang ditulis sendiri (tanpa library solver persamaan diferensial), lalu dibandingkan dengan data asli lewat aplikasi Streamlit.
+Proyek ini memodelkan pertumbuhan penduduk Thailand dengan **model logistik**, diselesaikan memakai **metode Euler** (tanpa library solver persamaan diferensial), lalu dibandingkan dengan data asli lewat aplikasi Streamlit.
 
 ## 1. Latar belakang
 
@@ -142,15 +142,7 @@ Buat repository kosong di GitHub, lalu:
 
 Folder `venv/` otomatis tidak ikut karena ada di `.gitignore`.
 
-## 11. Urutan video demo (3-5 menit, layar dan wajah)
-
-1. Perkenalan nama, NIM, dan judul (20 detik)
-2. Dataset dan persamaan logistik (60 detik)
-3. Fungsi `euler_logistik` di `app.py` (60 detik)
-4. Geser r, K, h, tunjukkan perubahan grafik dan MSE (60 detik)
-5. Tekan "Pakai parameter paling pas" dan simpulkan (40 detik)
-
-## 12. Keterbatasan
+## 11. Keterbatasan
 
 - r dan K dianggap tetap selama 63 tahun, padahal kelahiran, kematian, dan migrasi berubah-ubah.
 - Parameter dicocokkan dan dinilai dengan data yang sama, jadi MSE ini mengukur kecocokan, bukan kemampuan meramal.
